@@ -1,0 +1,107 @@
+{
+  "message_types": {
+    "LOG": {
+      "prefix": "[QVI::LOG]",
+      "title": "SYSTEM LOG",
+      "color": "#78838A",
+      "division": "QVI // SYSTEM JOURNAL"
+    },
+    "INFO": {
+      "prefix": "[QVI::INFO]",
+      "title": "INFORMATION NOTICE",
+      "color": "#3FC0C6",
+      "division": "QVI // COMMUNICATION SYSTEM"
+    },
+    "NOTICE": {
+      "prefix": "[QVI::NOTICE]",
+      "title": "OFFICIAL NOTICE",
+      "color": "#149B9F",
+      "division": "QVI // COMMUNICATION SYSTEM"
+    },
+    "ALERT": {
+      "prefix": "[QVI::ALERT]",
+      "title": "ALERT",
+      "color": "#D6A43B",
+      "division": "QVI // COMMUNICATION SYSTEM"
+    },
+    "WARNING": {
+      "prefix": "[QVI::WARNING]",
+      "title": "WARNING",
+      "color": "#D6A43B",
+      "division": "QVI // COMMUNICATION SYSTEM"
+    },
+    "CRITICAL": {
+      "prefix": "[QVI::CRITICAL]",
+      "title": "CRITICAL SYSTEM EVENT",
+      "color": "#D12D38",
+      "division": "QVI // INTERNAL SECURITY DIVISION"
+    },
+    "DIRECTIVE": {
+      "prefix": "[QVI::DIRECTIVE]",
+      "title": "DIRECTIVE",
+      "color": "#167B7E",
+      "division": "QVI // DIRECTORATE"
+    },
+    "REPORT": {
+      "prefix": "[QVI::REPORT]",
+      "title": "REPORT",
+      "color": "#149B9F",
+      "division": "QVI // COMMUNICATION SYSTEM"
+    },
+    "SYSTEM": {
+      "prefix": "[QVI::SYSTEM]",
+      "title": "SYSTEM MESSAGE",
+      "color": "#78838A",
+      "division": "QVI // SYSTEM CORE"
+    }
+  },
+  "priorities": {
+    "LOW": { "label": "LOW" },
+    "NORMAL": { "label": "NORMAL" },
+    "HIGH": { "label": "HIGH" },
+    "CRITICAL": { "label": "CRITICAL" }
+  },
+  "default_priority": "NORMAL",
+  "templates": [
+    {
+      "name": "maintenance",
+      "label": "Scheduled Maintenance",
+      "type": "INFO",
+      "priority": "NORMAL",
+      "title": "INFORMATION NOTICE",
+      "content": "A scheduled maintenance procedure has been initiated. Personnel are advised to suspend non-critical operations in the affected systems until further notice."
+    },
+    {
+      "name": "security_alert",
+      "label": "Security Alert",
+      "type": "ALERT",
+      "priority": "HIGH",
+      "title": "SECURITY ALERT",
+      "content": "Unusual activity has been detected. All personnel must report anomalies immediately and refrain from unauthorized access to restricted layers."
+    },
+    {
+      "name": "breach",
+      "label": "Critical Breach",
+      "type": "CRITICAL",
+      "priority": "CRITICAL",
+      "title": "CRITICAL SYSTEM EVENT",
+      "content": "Anomalous activity detected in the monitored layer. Security lockdown protocols are now in effect."
+    },
+    {
+      "name": "weekly_report",
+      "label": "Weekly Status Report",
+      "type": "REPORT",
+      "priority": "NORMAL",
+      "title": "WEEKLY STATUS REPORT",
+      "content": "Weekly status report has been compiled and is available for review by the directorate."
+    },
+    {
+      "name": "directive",
+      "label": "Directorate Directive",
+      "type": "DIRECTIVE",
+      "priority": "NORMAL",
+      "title": "DIRECTIVE",
+      "content": "By order of the directorate, the following procedures are now in effect."
+    }
+  ]
+}
