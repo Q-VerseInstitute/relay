@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import datetime as dt
 from typing import Any
+import itertools
 
 import discord
 from discord import app_commands
 from discord.ext import commands
+from discord.ext import tasks
 
 from .config import Settings
 from .embeds import access_denied_embed
@@ -46,6 +48,34 @@ class QVIBot(commands.Bot):
         #log.info("Logged in as %s (ID %s)", self.user, self.user.id)
         log.info("Serving %d guild(s)", len(self.guilds))
         await self._sync_commands()
+
+        activities = [
+            discord.Game(name="Playing with reality parameters"),   
+            discord.Activity(type=discord.ActivityType.watching, name="Watching active subjects"),
+            discord.Game(name="Playing with End corruption"),
+            discord.Activity(type=discord.ActivityType.watching, name="Watching LYR-102"),
+            discord.Activity(type=discord.ActivityType.competing, name="Competing the inevitable"),
+            discord.Activity(type=discord.ActivityType.watching, name="Watching LYR-001"),
+            discord.Activity(type=discord.ActivityType.listening, name="Listening to the void"),
+        ]
+
+        activity_cycle = itertools.cycle(activities)
+
+        @tasks.loop(seconds=45)
+        async def rotate_presence():
+            activity = next(activity_cycle)
+
+            await self.change_presence(
+                activity=activity,
+                status=discord.Status.online
+            )
+
+        if not rotate_presence.is_running():
+            rotate_presence.start()        
+
+        @rotate_presence.before_loop
+        async def before_rotate_presence():
+            await self.wait_until_ready()
 
     async def close(self) -> None:
         await self.history.close()
